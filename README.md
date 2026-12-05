@@ -1,21 +1,21 @@
-# Skyclock 🌍⏰
+# Skyclock
 
 A beautiful world clock app that displays the current time across different cities, with dynamic backgrounds that reflect the time of day in each city.
 
 ## Features
 
-- 🌍 **View current time in multiple cities worldwide** — searchable by city or country
-- 🌅 **Dynamic backgrounds** (Morning / Afternoon / Evening / Night) matched to each city's real local time
-- ⭐ **Favorite cities** — pinned to the top of the list
-- 📌 **Home screen widget** — pin any city to your Android home screen and see its time at a glance
-- 🔲 **Grid or list view** — switch layouts to suit your screen
-- 🗂️ **Group by continent** — organize cities by region
-- 🌓 **Light / dark mode** toggle
-- 🕐 **12-hour / 24-hour** time format toggle
-- ⏱️ **Live-updating clocks** — times refresh automatically
-- 📍 **Tap any city** for a full-screen detail view
-- 🎨 Clean, modern UI with gradient overlays for readability
-- 📱 Responsive design for mobile and web
+-  **View current time in multiple cities worldwide** — searchable by city or country
+-  **Dynamic backgrounds** (Morning / Afternoon / Evening / Night) matched to each city's real local time
+-  **Favorite cities** — pinned to the top of the list
+-  **Home screen widget** — pin any city to your Android home screen and see its time at a glance
+-  **Grid or list view** — switch layouts to suit your screen
+-  **Group by continent** — organize cities by region
+-  **Light / dark mode** toggle
+-  **12-hour / 24-hour** time format toggle
+-  **Live-updating clocks** — times refresh automatically
+-  **Tap any city** for a full-screen detail view
+-  Clean, modern UI with gradient overlays for readability
+-  Responsive design for mobile and web
 
 ## Tech Stack
 
