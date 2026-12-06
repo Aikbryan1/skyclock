@@ -1,6 +1,8 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest.dart' as tzdata;
+import 'screens/home_screen.dart';
 import 'screens/splash_screen.dart';
 import 'utils/home_widget_helper.dart';
 
@@ -14,7 +16,7 @@ void main() async {
     // ignore: avoid_print
     print('STACK: ${details.stack}');
   };
-  
+
   tzdata.initializeTimeZones();
 
   await HomeWidgetHelper.ensureDefaultWidgetCity();
@@ -62,10 +64,17 @@ class _MyAppState extends State<MyApp> {
       theme: ThemeData(useMaterial3: true, brightness: Brightness.light),
       darkTheme: ThemeData(useMaterial3: true, brightness: Brightness.dark),
       themeMode: _themeMode,
-      home: SplashScreen(
-        isDarkMode: _themeMode == ThemeMode.dark,
-        onThemeChanged: _toggleTheme,
-      ),
+      // Web skips the branded splash and opens the home screen directly;
+      // mobile keeps the existing splash launch experience.
+      home: kIsWeb
+          ? HomeScreen(
+              isDarkMode: _themeMode == ThemeMode.dark,
+              onThemeChanged: _toggleTheme,
+            )
+          : SplashScreen(
+              isDarkMode: _themeMode == ThemeMode.dark,
+              onThemeChanged: _toggleTheme,
+            ),
     );
   }
 }

@@ -19,21 +19,142 @@
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A new Flutter project.">
+
+  <title>SkyClock — Live World Clock for Cities Worldwide</title>
+  <meta name="description" content="SkyClock is a free world clock web app. See live local times for cities worldwide, search by city or country, and enjoy day/night backgrounds, favourites, and light and dark themes.">
+  <meta name="author" content="Bryan Aikhenomian">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://aikbryan1.github.io/skyclock/">
+
+  <!-- Open Graph metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SkyClock">
+  <meta property="og:url" content="https://aikbryan1.github.io/skyclock/">
+  <meta property="og:title" content="SkyClock — Live World Clock for Cities Worldwide">
+  <meta property="og:description" content="Live local times for cities worldwide with city search, day/night backgrounds, favourites, and light and dark themes. Free web app by Bryan Aikhenomian.">
+  <meta property="og:image" content="https://aikbryan1.github.io/skyclock/icons/Icon-512.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="SkyClock app icon">
+
+  <!-- Twitter/X card metadata -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="SkyClock — Live World Clock for Cities Worldwide">
+  <meta name="twitter:description" content="Live local times for cities worldwide with city search, day/night backgrounds, favourites, and light and dark themes.">
+  <meta name="twitter:image" content="https://aikbryan1.github.io/skyclock/icons/Icon-512.png">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="skyclock">
+  <meta name="apple-mobile-web-app-title" content="SkyClock">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>skyclock</title>
   <link rel="manifest" href="manifest.json">
+
+  <!-- JSON-LD structured data (Schema.org SoftwareApplication) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SkyClock",
+    "url": "https://aikbryan1.github.io/skyclock/",
+    "description": "SkyClock is a world clock application that shows live local times for cities around the world. It offers city and country search, dynamic backgrounds based on the time of day, favourite cities, light and dark themes, 12/24-hour time format, and timezone-aware time calculations. An Android home-screen widget is available in the Android app.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web, Android",
+    "browserRequirements": "Requires JavaScript",
+    "author": {
+      "@type": "Person",
+      "name": "Bryan Aikhenomian",
+      "url": "https://github.com/Aikbryan1"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "featureList": [
+      "Live updating city times",
+      "City and country search",
+      "Dynamic backgrounds based on the time of day",
+      "Favourite cities",
+      "Light and dark themes",
+      "12/24-hour time format",
+      "Timezone-aware time calculations",
+      "Android home-screen widget (Android app feature)"
+    ],
+    "screenshot": "https://aikbryan1.github.io/skyclock/icons/Icon-512.png"
+  }
+  </script>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #101418;
+      height: 100%;
+    }
+    #loading {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: #9aa4ad;
+      user-select: none;
+    }
+    #loading .spinner {
+      width: 24px;
+      height: 24px;
+      border: 3px solid #2a323a;
+      border-top-color: #9aa4ad;
+      border-radius: 50%;
+      animation: skyclock-spin 0.9s linear infinite;
+    }
+    @keyframes skyclock-spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
 </head>
 <body>
+  <!-- Static content visible to search engines and users without JavaScript.
+       It is covered by the Flutter view once the app initializes. -->
+  <noscript>
+    <main>
+      <h1>SkyClock — Live World Clock for Cities Worldwide</h1>
+      <p>
+        SkyClock is a world clock application that shows live local times for
+        cities around the world.
+      </p>
+      <ul>
+        <li>Live updating city times</li>
+        <li>City and country search</li>
+        <li>Dynamic backgrounds based on the time of day</li>
+        <li>Favourite cities</li>
+        <li>Light and dark themes</li>
+        <li>12/24-hour time format</li>
+        <li>Timezone-aware time calculations</li>
+        <li>Android home-screen widget (available in the Android app)</li>
+      </ul>
+      <p>
+        SkyClock runs in the browser and requires JavaScript to be enabled.
+        <a href="https://github.com/Aikbryan1/skyclock">View the source code on GitHub</a>.
+      </p>
+    </main>
+  </noscript>
+
+  <!-- Minimal loading state shown while Flutter initializes.
+       The Flutter view renders on top of it, so no extra cleanup is needed. -->
+  <div id="loading" aria-hidden="true">
+    <div class="spinner"></div>
+    <div>Loading SkyClock&hellip;</div>
+  </div>
+
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader

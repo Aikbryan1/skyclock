@@ -1,11 +1,11 @@
 {
-    "name": "skyclock",
-    "short_name": "skyclock",
+    "name": "SkyClock",
+    "short_name": "SkyClock",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "World clock with live local times for cities worldwide, city search, day/night backgrounds, favourites, and light and dark themes.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
